@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la mejor Mamá</title>
+    <style>
+        body { margin: 0; font-family: 'Arial', sans-serif; background: #fff5f7; color: #4a4a4a; }
+        #main-container { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+        
+        /* Fotos esquinas */
+        .corner { position: absolute; width: 100px; height: 100px; border: 4px solid white; border-radius: 10px; object-fit: cover; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .tl { top: 10px; left: 10px; transform: rotate(-5deg); }
+        .tr { top: 10px; right: 10px; transform: rotate(5deg); }
+        .bl { bottom: 10px; left: 10px; transform: rotate(5deg); }
+        .br { bottom: 10px; right: 10px; transform: rotate(-5deg); }
+
+        .menu { z-index: 10; }
+        .btn { background: #ff4d6d; color: white; border: none; padding: 15px 25px; margin: 10px; border-radius: 30px; font-size: 18px; cursor: pointer; width: 260px; display: block; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        .content { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff5f7; z-index: 20; padding: 20px; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; }
+        .back { margin-top: 20px; color: #ff4d6d; cursor: pointer; font-weight: bold; }
+        .gift-img { width: 80%; max-width: 300px; border-radius: 15px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div id="main-container">
+    <img src="https://i.postimg.cc/wvStLkcW/Whats-App-Image-2026-05-10-at-1-00-08-AM.jpg" class="corner tl">
+    <img src="https://i.postimg.cc/NMWymx7P/Whats-App-Image-2026-05-10-at-1-04-43-AM.jpg" class="corner tr">
+    <img src="https://i.postimg.cc/63D7nhLM/Whats-App-Image-2026-05-10-at-12-56-41-AM.jpg" class="corner bl">
+    <img src="https://i.postimg.cc/fL63mvj2/Whats-App-Image-2026-05-10-at-12-57-04-AM.jpg" class="corner br">
+
+    <div class="menu">
+        <h1 style="color: #ff4d6d;">¡Hola Mamá! ❤️</h1>
+        <button class="btn" onclick="show('msg', true)">Feliz día mamá...</button>
+        <button class="btn" onclick="show('gift', false)">Regalo</button>
+        <button class="btn" onclick="show('thanks', false)">Gracias</button>
+    </div>
+</div>
+
+<!-- Secciones -->
+<div id="msg" class="content">
+    <h2>Mi Mensaje</h2>
+    <p>Mami en este día tan especial quiero decirte una vez más lo mucho que te amo, agradecerte por todo lo que me diste y lo que me das siempre, por estar siempre con nosotros, por ese amor incondicional, que no espera nada a cambio, gracias por ese amor tan puro que viene de una gran mamá como tú, gracias por eso muchas cosas más que nos das, gracias por tanto, eres la mejor mamá.</p>
+    <div class="back" onclick="hide()">← Volver</div>
+</div>
+
+<div id="gift" class="content">
+    <h2>Tu Regalo Especial</h2>
+    <img src="https://i.postimg.cc/xCgxdcvm/878210-(1).webp" class="gift-img">
+    <p>Te lo debo mami</p>
+    <div class="back" onclick="hide()">← Volver</div>
+</div>
+
+<div id="thanks" class="content">
+    <h2>Gracias por Todo</h2>
+    <p>TE AMO, FELIZ DÍA.</p>
+    <div class="back" onclick="hide()">← Volver</div>
+</div>
+
+<audio id="musica" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const audio = document.getElementById('musica');
+    function show(id, playMusic) {
+        document.getElementById(id).style.display = 'flex';
+        if(playMusic) audio.play();
+    }
+    function hide() {
+        const sections = document.querySelectorAll('.content');
+        sections.forEach(s => s.style.display = 'none');
+    }
+</script>
+
+</body>
+</html>
