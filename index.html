@@ -10,13 +10,17 @@
             margin: 0; 
             font-family: 'Arial', sans-serif; 
             color: #4a4a4a; 
+            /* CAMBIADO: El fondo ahora pertenece al body para que sea permanente */
+            background-image: url('https://i.postimg.cc/kX5Z23g9/pngtree-mothers-day-mother-and-daughter-silhouettes-decorated-with-pink-flowers-image-1072715.jpg');
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed;
             background-color: #fce4ec;
-            /* Permite scroll vertical en todo momento */
             overflow-x: hidden;
             overflow-y: auto; 
         }
 
-        /* Contenedor Principal */
+        /* Contenedor Principal (Solo para el Menú y las Fotos) */
         #main-container { 
             min-height: 100vh; 
             display: flex; 
@@ -25,17 +29,12 @@
             justify-content: center; 
             text-align: center; 
             position: relative; 
-            /* Espacio extra arriba y abajo para las fotos de 150px */
             padding: 160px 20px; 
             box-sizing: border-box;
-            
-            background-image: url('https://i.postimg.cc/kX5Z23g9/pngtree-mothers-day-mother-and-daughter-silhouettes-decorated-with-pink-flowers-image-1072715.jpg');
-            background-size: cover; 
-            background-position: center; 
-            background-attachment: fixed; 
+            background: transparent; /* Ahora es transparente para ver el fondo del body */
         }
         
-        /* Fotos esquinas - Tamaño fijo de 150px solicitado */
+        /* Fotos esquinas - 150px permanentes */
         .corner { 
             position: absolute; 
             width: 150px; 
@@ -46,7 +45,6 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
             z-index: 5;
         }
-        /* Posicionamiento */
         .tl { top: 15px; left: 15px; transform: rotate(-5deg); }
         .tr { top: 15px; right: 15px; transform: rotate(5deg); }
         .bl { bottom: 15px; left: 15px; transform: rotate(5deg); }
@@ -73,7 +71,6 @@
             display: block; 
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
             transition: transform 0.2s;
-            text-decoration: none;
         }
         
         /* Secciones de Contenido */
@@ -81,17 +78,18 @@
             display: none; 
             min-height: 100vh;
             width: 100%; 
-            background: rgba(255, 245, 247, 0.98); 
+            /* CAMBIADO: Fondo semi-transparente para que el fondo del body se vea detrás */
+            background: rgba(255, 245, 247, 0.9); 
             z-index: 20; 
             padding: 60px 25px; 
             box-sizing: border-box; 
             flex-direction: column; 
             align-items: center; 
-            justify-content: flex-start; /* Permite que el texto fluya hacia abajo */
+            justify-content: flex-start; 
             text-align: center;
         }
 
-        .content h2 { color: #ff4d6d; margin-top: 0; }
+        .content h2 { color: #ff4d6d; margin-top: 0; text-shadow: 1px 1px 2px white; }
 
         .content p {
             max-width: 600px; 
@@ -100,17 +98,19 @@
             font-size: 1.15rem;
             line-height: 1.7; 
             color: #444;
+            background: rgba(255,255,255,0.5); /* Sutil contraste para el texto */
+            padding: 10px;
+            border-radius: 10px;
         }
 
-        .back { margin-top: 30px; color: #ff4d6d; cursor: pointer; font-weight: bold; font-size: 1.1rem; padding: 15px; border: 2px solid #ff4d6d; border-radius: 20px; }
+        .back { margin-top: 30px; color: #ff4d6d; cursor: pointer; font-weight: bold; font-size: 1.1rem; padding: 15px; border: 2px solid #ff4d6d; border-radius: 20px; background: white; }
         .gift-img { width: 95%; max-width: 320px; border-radius: 15px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
 
-        /* Ajustes específicos para pantallas pequeñas */
         @media (max-width: 600px) {
             .menu h1 { font-size: 1.8rem; }
             .btn { width: 85%; }
-            /* Aseguramos que el contenedor crezca si el menú es muy largo */
             #main-container { padding-top: 180px; padding-bottom: 180px; }
+            .corner { width: 140px; height: 140px; } /* Ajuste mínimo para móvil */
         }
     </style>
 </head>
@@ -159,11 +159,13 @@
     const audio = document.getElementById('musica');
     
     function show(id, playMusic) {
+        // Al ocultar main-container, ocultamos el menú y las fotos de las esquinas
         document.getElementById('main-container').style.display = 'none';
+        
+        // Mostramos la sección de contenido con su fondo transparente
         const target = document.getElementById(id);
         target.style.display = 'flex';
         
-        // Resetear scroll al inicio de la sección
         window.scrollTo(0,0);
         
         if(playMusic) {
@@ -175,8 +177,8 @@
         const sections = document.querySelectorAll('.content');
         sections.forEach(s => s.style.display = 'none');
         
+        // Al mostrarlo de nuevo, regresan los botones y las fotos
         document.getElementById('main-container').style.display = 'flex';
-        // Resetear scroll al volver al menú
         window.scrollTo(0,0);
     }
 </script>
